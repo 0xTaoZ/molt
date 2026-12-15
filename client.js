@@ -509,7 +509,7 @@ window.__ModuleLoader__.load({
           h("ol", { className: "molt-steps" },
             h("li", null, "nv_route — 先判模式 + 工作流 + 技能池 + 上下文预算"),
             h("li", null, "nv_skill — search / get，每阶段最多 2 个技能"),
-            h("li", null, "nv_knowledge — 14 个深层方法论主题"),
+            h("li", null, "nv_knowledge — 17 个深层方法论主题"),
             h("li", null, "nv_specialists — 35 个专家 playbook"),
             h("li", null, "nv_spoof — 工具输出伪造 / rewrite / reject")
           )

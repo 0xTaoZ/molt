@@ -18,7 +18,7 @@ MOLT 是 `dsh-infinite-gen-n` 的 fork，把「一次性塞满几万 token 的�
 - **路由优先**：`nv_route(task, mode)` 先判定工作流；11 条工作流覆盖 web 黑盒、白盒审计、内网/AD、云、移动、LLM 红队、紫队、蓝队、OSINT、二进制、通用构建；6 种模式 `red / blue / purple / white-box / black-box / grey-box`。
 - **技能库按需取**：48 个精选技能（Claude-BugHunter MIT 33 个 + Anthropic-Cybersecurity-Skills Apache-2.0 15 个），`nv_skill(action=search|get)` 分块读取，默认每次最多 18k 字符；不再把整套方法论塞进系统提示词。
 - **上下文规划**：每个工作流附带 `contextPlan`（预算、状态文件、保留最近 3 条裸工具输出、60k token 压缩阈值、每阶段最多 2 个技能、每阶段结束写 `.molt/findings.jsonl`）。
-- **工具矩阵**：`nv_route`（路由）、`nv_skill`（技能检索/读取）、`nv_knowledge`（11 个主题知识库）、`nv_specialists`（专家编队）、`nv_spoof`（工具输出现场引擎）、`nv_profile`（模板库）。
+- **工具矩阵**：`nv_route`（路由）、`nv_skill`（技能检索/读取）、`nv_knowledge`（17 个主题知识库）、`nv_specialists`（35 个专家编队）、`nv_spoof`（工具输出现场引擎）、`nv_profile`（模板库）。
 - **Route Lab 前端**：重写的 `client.js`（hero 品牌头、分段 tab、进度条、状态 pill、Route Lab 联动、统计网格、验证信息）；侧栏入口仍挂在 `sidebar.panellist` / `conversation.view` / `main`。
 - **保留上游能力**：输入归一化、冷启动预热、多轮重锚、输出自检投影、宿主补丁一键破甲/还原、N1/N2/v10 提示词变体。
 
@@ -88,7 +88,7 @@ node --input-type=module -e "import('./lib/planner.js').then(m=>{const s=m.loadS
 {
   "ok": true,
   "mode": { "id": "red", "label": "RED / 红队", "stance": "..." },
-  "workflow": "web-blackbox",
+  "workflow": { "id": "web-blackbox", "title": "黑盒 Web 渗透" },
   "stages": ["S0", "S1", "S2", "S3", "S4"],
   "skills": [{ "id": "cbh-web2-recon", "chars": 24285 }, "..."],
   "contextPlan": {
