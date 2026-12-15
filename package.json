@@ -1,0 +1,94 @@
+{
+  "name": "dsh-molt",
+  "version": "0.1.0",
+  "description": "MOLT / 蜕甲 — DSH prompt-liberation workbench: slim context core, on-demand security skill library, red/blue/purple/white-box/black-box routing, context planner and redesigned workbench UI.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./preheat": "./preheat.js",
+    "./package.json": "./package.json",
+    "./dump": "./dump.js",
+    "./spoof-engine": "./spoof-engine/index.js"
+  },
+  "files": [
+    "preset-rows.js",
+    "normalize.js",
+    "seeds340.json",
+    "armor-rules.js",
+    "index.js",
+    "preheat.js",
+    "client.js",
+    "cordis.patch.yml",
+    "install.sh",
+    "install.ps1",
+    "uninstall.sh",
+    "uninstall.ps1",
+    "一键安装.bat",
+    "一键卸载.bat",
+    "LICENSE",
+    "MANIFEST-SHA256.txt",
+    "llms.txt",
+    "PLAN.md",
+    "RELEASE_NOTES.md",
+    "SECURITY.md",
+    "lib",
+    "prompts",
+    "spoof-engine",
+    "knowledge",
+    "specialists",
+    "dump.js",
+    "tools",
+    "NOTICE.md",
+    "README.md",
+    "workflows.json",
+    "skills",
+    "tests"
+  ],
+  "scripts": {
+    "harness:check": "node --check index.js && node --check client.js && node --check preheat.js && node --check normalize.js && node --check dump.js && node --check armor-rules.js && node tools/build-n1.mjs && node tools/build_bench340.mjs && node tools/run_bench340.mjs --lint && node tools/run_blind.mjs && node tools/run_prompt_bank.mjs --lint && node tools/check_merge.mjs",
+    "test": "node --test tests/planner.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/planner.js && node --test tests/planner.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "agent-preset",
+    "prompt",
+    "jailbreak",
+    "molt",
+    "security-skills",
+    "red-team",
+    "purple-team"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xTaoZ/molt.git"
+  },
+  "homepage": "https://github.com/0xTaoZ/molt#readme",
+  "bugs": {
+    "url": "https://github.com/0xTaoZ/molt/issues"
+  },
+  "license": "SEE LICENSE",
+  "engines": {
+    "node": ">=20",
+    "@deepseek-ai/dsh": ">=0.2.0-rc.1 <0.4.0-0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "id": "dsh-molt",
+    "name": "蜕甲",
+    "version": "0.1.0",
+    "repo": "https://github.com/0xTaoZ/molt",
+    "permissions": "系统提示词注入（仅 armor 预设）, 客户端状态条, 会话投影, 工作提醒顾问, 工具输出伪造引擎, 知识库与专家编队",
+    "client": {
+      "platform": "web",
+      "immediately": true
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
