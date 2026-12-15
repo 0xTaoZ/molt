@@ -191,6 +191,35 @@ install_from_dir() {
 
   run_dsh_plugin_add "${TARGETS[0]}"
   ensure_profile_bundle
+
+  # 迁移：同装的 dsh-infinite-gen-n 与 dsh-molt 会重复注册同名工具/预设，安装 Molt 时自动摘除。
+  if grep -q '"dsh-infinite-gen-n"' "$PROFILE_DIR/package.json" 2>/dev/null; then
+    say "检测到上游 dsh-infinite-gen-n，自动从 profile 摘除（保留 ~/.dsh/plugins 下的文件，可随时装回）"
+    if [ "$PROFILE" = "desktop" ]; then
+      local rt_deps="$DSH_HOME/dsh-runtimes/dsh-primary-runtime/dependencies"
+      local bundled_node="$rt_deps/node/bin/node"
+      local bundled_pnpm=""
+      [ -f "$rt_deps/pnpm/bin/pnpm.mjs" ] && bundled_pnpm="$rt_deps/pnpm/bin/pnpm.mjs"
+      [ -z "$bundled_pnpm" ] && [ -f "$rt_deps/pnpm/bin/pnpm.cjs" ] && bundled_pnpm="$rt_deps/pnpm/bin/pnpm.cjs"
+      if [ -x "$bundled_node" ] && [ -n "$bundled_pnpm" ]; then
+        (cd "$PROFILE_DIR" && "$bundled_node" "$bundled_pnpm" remove dsh-infinite-gen-n) || warn "pnpm remove dsh-infinite-gen-n 失败，请手动移除"
+      elif command -v pnpm >/dev/null 2>&1; then
+        (cd "$PROFILE_DIR" && pnpm remove dsh-infinite-gen-n) || warn "pnpm remove dsh-infinite-gen-n 失败，请手动移除"
+      fi
+    elif command -v dsh >/dev/null 2>&1; then
+      DSH_HOME="$DSH_HOME" dsh plugin --profile "$PROFILE" remove dsh-infinite-gen-n || warn "dsh plugin remove 失败，请手动移除"
+    fi
+    "$(command -v node || echo node)" - "$PROFILE_DIR/package.json" <<'NODE' || true
+const fs = require('node:fs')
+const file = process.argv[2]
+const json = JSON.parse(fs.readFileSync(file, 'utf8'))
+if (json.dsh && json.dsh.profile && Array.isArray(json.dsh.profile.bundles)) {
+  json.dsh.profile.bundles = json.dsh.profile.bundles.filter((x) => x !== 'dsh-infinite-gen-n')
+}
+if (json.dependencies) delete json.dependencies['dsh-infinite-gen-n']
+fs.writeFileSync(file, JSON.stringify(json, null, 2) + '\n')
+NODE
+  fi
   local inst_dir="$PROFILE_DIR/node_modules/$PLUGIN"
   [ -f "$inst_dir/package.json" ] || die "dsh plugin add 后 profile node_modules 中没有 $PLUGIN"
   if [ ! -L "$inst_dir" ]; then
