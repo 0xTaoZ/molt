@@ -12,6 +12,8 @@
 
 ## 这是什么
 
+![MOLT 工作台](docs/workbench.png)
+
 MOLT 是 `dsh-infinite-gen-n` 的 fork，把「一次性塞满几万 token 的破甲提示词」改成**按需装载的路由式工作台**：
 
 - **精简核心提示词 `rt-slim`**：约 17.6k 字符（原 N2 约 180k 字符，直接进上下文的省幅约 90%），保留身份、唯一墙、ticket 结构、[O] 思考格式、交付合同、六种模式 stance、S0–S4 阶段环、证据门槛和工具地图；`GEN4_VARIANT=n2` 可随时切回完整版。
