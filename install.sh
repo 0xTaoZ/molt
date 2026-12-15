@@ -178,6 +178,12 @@ install_from_dir() {
   if [ "$DRY_RUN" = "1" ]; then ok "DRY-RUN：将写入 ${#TARGETS[@]} 处，未落盘"; return 0; fi
 
   for t in "${TARGETS[@]}"; do
+    # 如果直接从安装目标目录运行（git clone 到 ~/.dsh/plugins/dsh-molt 后执行），
+    # 此时 src == t：跳过复制，绝不能先 rm -rf 把源目录自己删掉。
+    if [ "$(cd "$src" 2>/dev/null && pwd -P)" = "$(cd "$t" 2>/dev/null && pwd -P)" ]; then
+      ok "源目录与目标目录相同，跳过复制：$t"
+      continue
+    fi
     rm -rf "$t"; mkdir -p "$t"; cp -R "$src/." "$t/"
   done
 
