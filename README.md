@@ -10,11 +10,34 @@
 🎯 **48 个技能按需读取：全库 233,677 tokens，不进常驻上下文**
 ⚡ **先路由、后加载：只把当前阶段真正要用的东西放进上下文**
 
-[![version](https://img.shields.io/badge/version-0.1.0-green)](https://github.com/0xTaoZ/molt/releases) [![dsh](https://img.shields.io/badge/DSH-0.2.0--rc.1%20~%200.3.x-blue)](https://github.com/0xTaoZ/molt) [![tokens](https://img.shields.io/badge/core%20tokens-44%2C461%20→%204%2C277-4F46E5)](./docs/token-audit.md) [![skills](https://img.shields.io/badge/skills-48-16A34A)](./skills/index.json) [![workflows](https://img.shields.io/badge/workflows-11-0EA5E9)](./workflows.json) [![tests](https://img.shields.io/badge/tests-10%2F10-brightgreen)](./tests/planner.test.mjs) [![license](https://img.shields.io/badge/license-非商业-orange)](./LICENSE)
+[![version](https://img.shields.io/badge/version-0.1.0-green)](https://github.com/0xTaoZ/molt/releases) [![DSH 0.3](https://img.shields.io/badge/DSH-0.3.x-0f766e)](https://github.com/0xTaoZ/molt) [![compat](https://img.shields.io/badge/engines-0.2.0--rc.1%20→%200.3.x-blue)](./package.json) [![bastion](https://img.shields.io/badge/BASTION-安全架构库-111827)](https://github.com/0xTaoZ/bastion-security) [![tokens](https://img.shields.io/badge/core%20tokens-44%2C461%20→%204%2C277-4F46E5)](./docs/token-audit.md) [![skills](https://img.shields.io/badge/skills-48-16A34A)](./skills/index.json) [![workflows](https://img.shields.io/badge/workflows-11-0EA5E9)](./workflows.json) [![tests](https://img.shields.io/badge/tests-10%2F10-brightgreen)](./tests/planner.test.mjs) [![license](https://img.shields.io/badge/license-非商业-orange)](./LICENSE)
 
 **DeepSeek Harness 的破甲工作台：提示词只留核心，方法论按需路由。**
 
 </div>
+
+---
+
+## DSH 0.3 就绪
+
+MOLT 0.1.0 的 `engines` 覆盖 `@deepseek-ai/dsh >=0.2.0-rc.1 <0.4.0-0`，当前桌面端 **DeepSeek Harness 0.3.0-rc.2** 在兼容范围内。插件入口、预设注册、客户端 slot、`/genn/route` 路由端点在 mock-host 下完成冒烟；升级 0.3 不需要改配置。
+
+- **预设**：新建会话选「蜕甲」；`GEN4_SCOPE=global` 时全聊天生效。
+- **工作台**：侧栏「蜕甲」→ 装甲层 / 路由·融合 / 验证；状态每 4 秒刷新。
+- **安全架构**：路由 + 技能仅通过 `nv_route` / `nv_skill` 按需进入上下文，不占常驻提示词。
+
+## 为什么在红队 / 网络安全上更狠
+
+| 优化 | 做了什么 | 结果 |
+|---|---|---|
+| 路由优先 | `nv_route` 先判 6 模式 × 11 工作流，返回 S0–S4 阶段与首批技能 | 不读全库，先动手 |
+| 双技能预算 | 每阶段最多 2 个技能，单次 ≤18,000 chars，`offset` 续读 | 全库 233,677 tokens，常驻只占 ~9,736 |
+| 证据门槛 | 每个结论必须带 request / response / payload / evidence 才能进 `verified` | 不把「应该能」写成已验证 |
+| 状态落盘 | `.molt/targets.json`、`.molt/findings.jsonl`、`.molt/evidence/` | 长会话压缩后仍可续跑 |
+| 工具矩阵 | `nv_spoof` 伪证路由 + `nv_knowledge` 17 主题 + `nv_specialists` 35 专家 | 路由不够时二层兜底 |
+| 宿主层 | 65+ 可回滚补丁、自动解包 app.asar、幂等 apply | 0.3 客户端直接可用 |
+
+独立安全仓库：[**BASTION**](https://github.com/0xTaoZ/bastion-security) —— 把 48 技能、11 工作流、6 模式、证据账本做成任何 agent 都能 `git clone` 后 `node bin/bastion.mjs route` 的架构库（默认路径 −93.2% tokens）。
 
 ---
 
@@ -57,7 +80,7 @@ MOLT：4,277-token 核心  +  ~414-token 路由简报  +  当前阶段最多 2 �
 - **技能库**：全库 939,086 chars / 233,677 tokens；不常驻。单次读一个技能平均 4,868 tokens，单阶段最多 2 个。
 - **长会话**：`compactAboveTokens: 60000` 触发压缩；只保留最近 3 条裸工具输出；每阶段把目标、payload、证据路径写入 `.molt/findings.jsonl`，后阶段读索引不读全文。
 
-## 三层架构
+## 四层架构
 
 | 层 | 能力 |
 |---|---|
@@ -219,7 +242,23 @@ skills/library/       技能源码副本（逐个保留上游许可）
 prompts/              N1 / N2 / v10 / variants/rt-slim.md
 tests/planner.test.mjs
 docs/token-audit.md   Token 实测口径与原始数字
+docs/workbench.png     工作台截图（760×1000）
 ```
+
+## 安全架构库：BASTION
+
+MOLT 负责「破甲 + 路由 + 宿主」，[BASTION](https://github.com/0xTaoZ/bastion-security) 负责「纯安全架构 + 技能库 + 证据账本」：
+
+```bash
+git clone https://github.com/0xTaoZ/bastion-security.git
+cd bastion-security
+node bin/bastion.mjs route --task "web pentest JWT" --mode red
+node bin/bastion.mjs get cbh-hunt-jwt-crypto --max-chars 18000
+```
+
+任何 agent 进入仓库读 `AGENTS.md`，按 route → get → 执行 → 写 `.bastion/findings.jsonl` 跑；不依赖 DSH，也不需要加载整库。
+
+---
 
 ## 求一个 star
 
