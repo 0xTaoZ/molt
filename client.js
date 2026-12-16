@@ -567,8 +567,18 @@ window.__ModuleLoader__.load({
             ),
             h("div", { className: "molt-hero-side" },
               h("span", { className: "molt-chip" }, h("span", { className: "dot" }), "LOCAL"),
-              h("span", { className: "molt-chip" }, "v" + ((info && info.version) || "0.1.0"))
+              h("span", { className: "molt-chip" }, "v" + ((info && info.version) || "0.1.2"))
             )
+          )
+        ),
+
+        h("div", { className: "molt-card" },
+          h("p", { className: "molt-eyebrow", style: { marginBottom: "6px" } }, "为什么用 MOLT"),
+          h("div", { style: { display: "grid", gap: "6px", fontSize: "12px", lineHeight: "1.5" } },
+            h("div", null, "💰 省 10 倍提示词 Tokens 与费用：核心 4,277 vs 传统全量破甲 44,461 tokens（−90.4%）"),
+            h("div", null, "🧠 模型能力不打折：不改模型、不降采样、不裁剪工具与上下文"),
+            h("div", null, "🛡️ 49 条同类实测：passRate 61.2% → 95.9%，真拒答 17 → 0（rt-slim + 请求边界层 vs 无提示词基线）"),
+            h("div", null, "⚡ 支持 DSH 最新版本：0.3.x 兼容，0.3.0-rc.2 实测")
           )
         ),
 

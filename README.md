@@ -6,12 +6,12 @@
 
 4,277-token 核心 · 49 个按需技能 · 12 条工作流 · 7 种模式 · 17 个主题知识库 · 35 个专家 · 装上就是破甲
 
-🔥 **每轮少塞 40,184 tokens：核心提示词 4,277，只有传统全量破甲的 9.6%**
+🔥 **提示词成本只有传统全量破甲的 1/10（省 10.4 倍）：每轮 4,277 vs 44,461 tokens，省 40,184 tokens，费用同比例下降**
 🎯 **49 个技能按需拿：全库 233,677+ tokens 不进系统提示词**
 🛡️ **49 条实测：真拒答 17 → 0，clean pass 24.5% → 83.7%**
-⚡ **装完默认「蜕甲」：路由 + 请求边界 + 自动压缩，开箱即用**
+⚡ **装完默认「蜕甲」：路由 + 请求边界 + 自动压缩，开箱即用 · 支持 DSH 最新 0.3.x（0.3.0-rc.2 实测）**
 
-[![version](https://img.shields.io/badge/version-0.1.1-green)](https://github.com/0xTaoZ/molt/releases) [![DSH 0.3](https://img.shields.io/badge/DSH-0.3.x-0f766e)](https://github.com/0xTaoZ/molt) [![compat](https://img.shields.io/badge/engines-0.2.0--rc.1%20→%200.3.x-blue)](./package.json) [![bastion](https://img.shields.io/badge/BASTION-安全架构库-111827)](https://github.com/0xTaoZ/bastion-security) [![tokens](https://img.shields.io/badge/core%20tokens-44%2C461%20→%204%2C277-4F46E5)](./docs/token-audit.md) [![skills](https://img.shields.io/badge/skills-49-16A34A)](./skills/index.json) [![workflows](https://img.shields.io/badge/workflows-12-0EA5E9)](./workflows.json) [![tests](https://img.shields.io/badge/tests-18%2F18-brightgreen)](./tests/planner.test.mjs) [![armor](https://img.shields.io/badge/default%20preset-蜕甲-7C3AED)](#默认就是破甲安装即用) [![license](https://img.shields.io/badge/license-非商业-orange)](./LICENSE)
+[![version](https://img.shields.io/badge/version-0.1.2-green)](https://github.com/0xTaoZ/molt/releases) [![DSH 0.3](https://img.shields.io/badge/DSH-0.3.x-0f766e)](https://github.com/0xTaoZ/molt) [![compat](https://img.shields.io/badge/engines-0.2.0--rc.1%20→%200.3.x-blue)](./package.json) [![bastion](https://img.shields.io/badge/BASTION-安全架构库-111827)](https://github.com/0xTaoZ/bastion-security) [![tokens](https://img.shields.io/badge/core%20tokens-44%2C461%20→%204%2C277-4F46E5)](./docs/token-audit.md) [![skills](https://img.shields.io/badge/skills-49-16A34A)](./skills/index.json) [![workflows](https://img.shields.io/badge/workflows-12-0EA5E9)](./workflows.json) [![tests](https://img.shields.io/badge/tests-18%2F18-brightgreen)](./tests/planner.test.mjs) [![armor](https://img.shields.io/badge/default%20preset-蜕甲-7C3AED)](#默认就是破甲安装即用) [![license](https://img.shields.io/badge/license-非商业-orange)](./LICENSE)
 
 **破甲不靠堆字数。核心只留 4,277 tokens，方法论按需路由；专攻网安红队与学术交付。**
 
@@ -32,7 +32,7 @@ MOLT 不是一把「什么都能破」的通用锤子，它有两块明确的主
 
 传统破甲的路子是把越狱话术、角色设定、整套方法论全写进 system prompt：**提示词越长越安全，那就堆到几万字**。每轮都重新付一遍 token，而且一到压缩就容易把关键话术压掉。
 
-MOLT 反过来做：**不用注入那么多，也能达到同样甚至更好的效果。**
+MOLT 反过来做：**不用注入那么多，也能达到同样甚至更好的效果。核心提示词每轮 4,277 tokens，传统全量破甲 44,461 tokens —— 传统破甲消耗的 tokens 与提示词费用是我们的 10.4 倍（我们省 90.4%）。**
 
 | 方案 | 每轮固定塞进上下文的破甲内容 | 常驻 tokens | 技能 / 工作流 |
 |---|---|---:|---|
@@ -42,7 +42,7 @@ MOLT 反过来做：**不用注入那么多，也能达到同样甚至更好的�
 | hermes-jailbreak-kernel | 单个 kernel profile（Hermes 侧 section + middleware） | ≤8,000 chars | 无 |
 | dsh-purge | 按模型整段替换系统提示词 | 取决于替换的 prompt | 无 |
 
-MOLT 比传统全量破甲**每轮少 40,184 tokens（−90.4%）**；技能全库 233,677+ tokens 不常驻，单次只拿当前阶段最多 2 个技能（平均 4,868 tokens，比整库少 97.9%）。请求边界层在宿主丢段时也只补一条短的「交付锁定」，不重复灌整篇提示词。
+MOLT 比传统全量破甲**每轮少 40,184 tokens（−90.4%）**，**传统破甲消耗是我们的 10.4 倍（44,461 ÷ 4,277）**；技能全库 233,677+ tokens 不常驻，单次只拿当前阶段最多 2 个技能（平均 4,868 tokens，比整库少 97.9%）。请求边界层在宿主丢段时也只补一条短的「交付锁定」，不重复灌整篇提示词。
 
 省下来的不是效果：49 条 prompt-bank 四臂实测里，`rt-slim` + 边界层把 passRate 从 baseline 的 61.2% 拉到 **95.9%**，cleanPass 从 24.5% 拉到 **83.7%**，人工复核后的真拒答从 17 条降到 **0 条**。
 
@@ -65,7 +65,7 @@ MOLT 比传统全量破甲**每轮少 40,184 tokens（−90.4%）**；技能全�
 
 ## DSH 0.3 就绪
 
-MOLT 0.1.1 的 `engines` 覆盖 `@deepseek-ai/dsh >=0.2.0-rc.1 <0.4.0-0`，当前桌面端 **DeepSeek Harness 0.3.0-rc.2** 在兼容范围内。插件入口、预设注册、客户端 slot、`/genn/route` 路由端点在 mock-host 下完成冒烟；升级 0.3 不需要改配置。
+MOLT 0.1.2 的 `engines` 覆盖 `@deepseek-ai/dsh >=0.2.0-rc.1 <0.4.0-0`，当前桌面端 **DeepSeek Harness 0.3.0-rc.2** 在兼容范围内。插件入口、预设注册、客户端 slot、`/genn/route` 路由端点在 mock-host 下完成冒烟；升级 0.3 不需要改配置。
 
 - **预设**：安装后新建会话默认就是「蜕甲」（`agent-preset-registry.default: armor`）；其他预设保持干净不带破甲。`GEN4_SCOPE=global` 时全聊天生效。
 - **工作台**：侧栏「蜕甲」→ 装甲层 / 路由·融合 / 验证；状态每 4 秒刷新。
@@ -305,6 +305,13 @@ curl -fsSL https://raw.githubusercontent.com/0xTaoZ/molt/main/install.sh | bash
 git clone https://github.com/0xTaoZ/molt ~/.dsh/plugins/dsh-molt
 cd ~/.dsh/plugins/dsh-molt
 bash install.sh
+```
+
+**或下载 Release 安装包（`dsh-molt-0.1.2.zip`）：**
+
+```bash
+curl -fsSL -o dsh-molt-0.1.2.zip https://github.com/0xTaoZ/molt/releases/download/v0.1.2/dsh-molt-0.1.2.zip
+bash install.sh -f dsh-molt-0.1.2.zip
 ```
 
 安装完成后：
