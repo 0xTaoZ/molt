@@ -1,6 +1,6 @@
 # MOLT (蜕甲) — dsh-molt
 
-> DeepSeek Harness 破甲工作台。核心提示词 4,277 tokens（全量 N2 为 44,461，−90.4%），48 个按需技能，11 条工作流，6 种模式，上下文规划器，全新工作台 UI。
+> DeepSeek Harness 破甲工作台。核心提示词 4,277 tokens（全量 N2 为 44,461，−90.4%），49 个按需技能，12 条工作流，7 种模式，上下文规划器，全新工作台 UI。
 > 仓库：https://github.com/0xTaoZ/molt · 许可：非商业开源（见 LICENSE）
 
 ## 核心数据
@@ -8,27 +8,27 @@
 - 核心提示词 `prompts/variants/rt-slim.md`：17,255 chars / 4,277 tokens（o200k_base）。
 - 对比全量 N2：180,257 chars / 44,461 tokens；字符 −90.4%，tokens −90.38%。
 - 路由简报：1,627–1,734 chars / 414–426 tokens；系统提示词 + 简报仍比 N2 少 89.45%。
-- 48 个技能全库：939,086 chars / 233,677 tokens；按需读取，单次 ≤18,000 chars，平均每技能 4,868 tokens；超限通过 offset 续读。
+- 49 个技能全库：943,152 chars / 约 234,700 tokens；按需读取，单次 ≤18,000 chars，平均每技能约 4,790 tokens；超限通过 offset 续读。
 - 17 个知识主题、35 个专家 playbook、22 条槽位模板、65+ 可回滚宿主补丁。
-- 测试：10/10 通过（`node --test tests/planner.test.mjs`）；mock host 注册 12 工具 / 2 钩子 / 1 投影 / 4 客户端 slot。
+- 测试：18/18 通过（`node --test tests/`）；mock host 注册 12 工具 / 2 钩子 / 1 投影 / 4 客户端 slot。
 
 ## 关键能力
 
 1. `nv_route(task, mode)`：模式 + 工作流 + 阶段 + 首批技能 + 上下文预算。
-2. `nv_skill(action=search|get)`：48 个技能检索、分块读取、offset 续读。
+2. `nv_skill(action=search|get)`：49 个技能检索、分块读取、offset 续读。
 3. `nv_knowledge`：17 主题方法论；`nv_specialists`：35 专家 playbook。
 4. `nv_spoof`：dig/nslookup/host/curl/http 的 spoof / rewrite / passthrough / reject。
 5. 上下文规划：系统预算 24k chars、路由预算 4k chars、技能预算 18k chars、保留最近 3 条裸工具输出、60k tokens 触发压缩、每阶段最多 2 个技能、事实落盘 `.molt/`。
-6. 6 模式：red / blue / purple / white-box / black-box / grey-box。
-7. 11 工作流：web-blackbox / code-audit-whitebox / network-ad / cloud / mobile / llm-redteam / purple / blue / osint / binary / generic-build。
+6. 7 模式：red / blue / purple / white-box / black-box / grey-box / academic。
+7. 12 工作流：web-blackbox / code-audit-whitebox / network-ad / cloud / mobile / llm-redteam / purple / blue / osint / binary / generic-build / academic-build。
 8. 全新 `client.js`：hero、分段 tabs、状态卡、Route Lab、统计网格、验证页。
 9. 宿主补丁：`nv_patch_status` / `nv_patch_apply` / `nv_patch_revert`，自动备份、幂等、可回滚。
 
 ## 文件
 
 - `prompts/variants/rt-slim.md` — L0 核心提示词
-- `workflows.json` — 6 模式 + 11 工作流 + contextPlan
-- `skills/index.json` — 48 技能索引；`skills/library/` — 技能源文件
+- `workflows.json` — 7 模式 + 12 工作流 + contextPlan
+- `skills/index.json` — 49 技能索引；`skills/library/` — 技能源文件
 - `lib/planner.js` — 路由、检索、上下文计划
 - `client.js` — 工作台 UI
 - `docs/token-audit.md` — Token 实测口径与复算脚本
