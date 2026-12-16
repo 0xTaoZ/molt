@@ -18,6 +18,7 @@ licence. Source and licence are recorded per skill in `skills/index.json`:
 
 - **Claude-BugHunter** (`cbh-*`) — MIT, https://github.com/elementalsouls/Claude-BugHunter
 - **Anthropic Cybersecurity Skills** (`acs-*`) — Apache-2.0, https://github.com/mukul975/Anthropic-Cybersecurity-Skills
+- **MOLT academic-delivery** (`molt-academic-delivery`) — MIT, original skill written for MOLT
 
-Skill files are unmodified copies. The licence text for each upstream is in the
+Upstream skill files are unmodified copies. The licence text for each upstream is in the
 respective repository; the fork does not relicense them.

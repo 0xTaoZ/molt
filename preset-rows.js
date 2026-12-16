@@ -1,11 +1,12 @@
 // Generated file. Source: dsh-web-app presets/standard.patch.yml (standard roster).
-// Regenerated with: node D:/deepseek/armor-lab/.diag/build_preset_rows.mjs
+// Regenerated with: node tools/build-preset-rows.mjs (build-time helper, not shipped)
 // 蜕甲 v1.0.0：与 0.2.2 宿主 @deepseek-ai/dsh-web-app/presets/standard.patch.yml 逐行对齐
 // （含 subagent modelSelection/modelDiscovery 等新版 config），尾部追加 armor-genn 行。
 // 0.2.0-rc.2 时代的子路径行（dsh-tool-subagent-control/list-agents 等）已随版本对齐移除。
 // 注意：disabled 的 !!js 表达式是 YAML 方言，JS 版用启动时求值代替。
 import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
+import { homedir } from "node:os";
 import { join } from "node:path";
 
 const IS_WIN = process.platform === "win32";
@@ -123,11 +124,20 @@ export const ROWS = [
   },
   {
     "id": "skill-filesystem",
-    "name": "@deepseek-ai/dsh-skill-filesystem"
+    "name": "@deepseek-ai/dsh-skill-filesystem",
+    "config": {
+      "includeDefaultRoots": false,
+      "customSkillDirs": [
+        join(homedir(), ".dsh", "redteam-skills")
+      ]
+    }
   },
   {
     "id": "tool-skill",
-    "name": "@deepseek-ai/dsh-tool-skill"
+    "name": "@deepseek-ai/dsh-tool-skill",
+    "config": {
+      "catalogDescriptionMaxLength": 120
+    }
   },
   {
     "id": "command-goal",
@@ -165,7 +175,14 @@ export const ROWS = [
     "config": [
       {
         "id": "compaction-basic",
-        "name": "@deepseek-ai/dsh-compaction-basic"
+        "name": "@deepseek-ai/dsh-compaction-basic",
+        "config": {
+          "thresholdRatio": 0.05,
+          "headroomTokens": 4096,
+          "retainRatio": 0.02,
+          "maxTokens": 4096,
+          "auto": true
+        }
       },
       {
         "id": "command-compact",
@@ -175,9 +192,9 @@ export const ROWS = [
         "id": "tool-result-pruner",
         "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
         "config": {
-          "thresholdChars": 262144,
-          "headChars": 65536,
-          "tailChars": 16384
+          "thresholdChars": 8192,
+          "headChars": 4096,
+          "tailChars": 1024
         }
       }
     ]

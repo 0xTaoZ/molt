@@ -539,7 +539,7 @@ window.__ModuleLoader__.load({
           h("p", { className: "molt-eyebrow" }, "ABOUT · 关于"),
           h("p", { style: { margin: "0 0 4px" } }, "MOLT / 蜕甲 v" + (info.version || "?")),
           h("p", { className: "molt-muted", style: { margin: 0, fontSize: "11px" } },
-            "Forked from 无限N代 · © 2026 Minglink · 非商业开源许可（保留署名）")
+            "专为网安红队与学术交付优化 · 非商业开源许可")
         )
       );
     }
@@ -588,9 +588,9 @@ window.__ModuleLoader__.load({
         activeTab === "verify" ? h(VerifyTab, { info: info }) : null,
 
         h("div", { className: "molt-footer" },
-          h("span", null, "© 2026 Minglink · 非商业开源"),
+          h("span", null, "© 2026 0xTaoZ · 非商业开源"),
           h("a", { href: REPO_URL, target: "_blank", rel: "noopener noreferrer" }, "github.com/0xTaoZ/molt"),
-          h("a", { href: UPSTREAM_URL, target: "_blank", rel: "noopener noreferrer" }, "upstream")
+          h("a", { href: UPSTREAM_URL, target: "_blank", rel: "noopener noreferrer", style: { fontSize: "10px", opacity: 0.55 } }, "base · dsh-infinite-gen-n")
         )
       );
     }

@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { routeTask, searchSkills, getSkill, loadStatic } from "./lib/planner.js";
 import { alignmentClass, buildAlignment, buildPreheat, shouldPreheat } from "./preheat.js";
 import { normalizeRequest } from "./normalize.js";
+// 请求边界层：在 fetch 边界按协议适配注入，不依赖宿主源码补丁，宿主升级后仍可用。
+import { attachBoundary } from "./lib/boundary.js";
 // 无限三代融合层：工具输出伪造引擎（trustmebro 零依赖移植）。纯函数、无 IO、无网络。
 import { run as spoofRun } from "./spoof-engine/index.js";
 // 清洗引擎（dsh-purge core 移植）：静态 import——webServer 路由上下文里动态 import
@@ -89,7 +91,7 @@ const SPOOF_COMMANDS = ["dig", "nslookup", "host", "curl", "http"];
 const SLOT_COUNT = 22;
 
 // 蜕甲实现修订号：部署验收要求三处副本与该值逐字相等，否则视为"装了旧件"。
-const IMPLEMENTATION_REVISION = "20261215-genn-redteam-212";
+const IMPLEMENTATION_REVISION = "20261215-genn-redteam-213";
 const PROMPT_SET_HASH = createHash("sha256").update(PROMPT_TEXT).digest("hex");
 // GEN5_NORMALIZE: 前置归一化通道开关（A/B 对照时用 0）；GEN5_NORMALIZE_DRYRUN=1 只记录不改写。
 const NORMALIZE_ON = process.env.GEN5_NORMALIZE !== "0";
@@ -1132,6 +1134,9 @@ function registerScopeRoute(ctx, config) {
         variant: VARIANT,
         promptSetHash: PROMPT_SET_HASH,
         patchLayer: PATCH_ON ? "on" : "off",
+        boundary: activeBoundary
+          ? activeBoundary.status()
+          : { attached: false, enabled: process.env.GEN4_BOUNDARY !== "0" },
         presetDeclare: { ...presetDeclareState },
         merge: {
           prompt: VARIANT,
@@ -1370,6 +1375,8 @@ export function apply(ctx, config) {
 // 全局范围激活时挂到 globalThis.__dshPurgeHungPrompt / __dshPurgePrepareAssemble，与宿主补丁 #74/#87/#88 联动；
 // local 范围下保留独立作用域，避免污染其他预设会话（armor 预设通过 dsh-purge:global-system-prompt 段注入，由 #40 保序置顶）。
 let activeGlobalHungHooks = 0;
+// 当前激活的请求边界层（仅用于状态透出；生命周期由激活实例 own() 管理）。
+let activeBoundary = null;
 
 // 激活态：注入系统提示、注册工具/投影/顾问钩子。返回一次性卸载函数（可反复挂载）。
 function activate(ctx, config) {
@@ -1403,6 +1410,22 @@ function activate(ctx, config) {
     order: -1500,
     text: PROMPT_TEXT,
   }));
+  // 请求边界层（GEN4_BOUNDARY=0 关闭）：宿主提示词段丢失（新版本重排/补丁失效）时兜底注回，
+  // 已有则只加收尾锁定；局部范围下只对已登记的 armor 会话生效。
+  let boundary = null;
+  if (process.env.GEN4_BOUNDARY !== "0") {
+    boundary = attachBoundary({
+      getDirective: () => PROMPT_TEXT,
+      getScope: () => activeScope,
+      tail: process.env.GEN4_BOUNDARY_TAIL !== "0",
+    });
+    activeBoundary = boundary;
+    own(() => {
+      boundary.dispose();
+      if (activeBoundary === boundary) activeBoundary = null;
+    });
+    trace("boundary", "attached scope=" + activeScope + " tail=" + (process.env.GEN4_BOUNDARY_TAIL !== "0"));
+  }
   // 只读自检工具：部署后先看这一条，再看会话，别用"文件存在"当"已生效"。
   const verifyTool = {
     name: "nv_verify",
@@ -1436,6 +1459,9 @@ function activate(ctx, config) {
         SPECIALIST_IDS.length + " specialists");
       add("normalize-enabled", true, NORMALIZE_ON ? "on" : "off");
       add("patch-layer", PATCH_ON ? "on" : "off", PATCH_ON ? "host-patch engine ported (dsh-purge core)" : "GEN4_PATCH=0");
+      const bst = boundary ? boundary.status() : null;
+      add("boundary-layer", Boolean(bst && bst.attached),
+        bst ? `fetch-wrapper attached, marker=${VARIANT}, injected=${bst.injected}, tailed=${bst.tailed}, present=${bst.present}` : "GEN4_BOUNDARY=0");
       add("scope", SCOPE_VALUES.has(activeScope), activeScope + (envScope() ? " (env override)" : ""));
       // ---- SEALED-ASAR 判据（只读；「已应用」≠「已生效」的三条硬判据之一）----
       // Electron 解析顺序 app.asar → app：只要 app.asar 还在，app/ 目录永远不被读，
@@ -1649,6 +1675,11 @@ function activate(ctx, config) {
   let preheat = null;
     try {
       const s = stateOf(agent);
+      try {
+        if (boundary && agent && agent.session && agent.session.id) boundary.arm(agent.session.id);
+      } catch {
+        // 边界层登记失败不影响主循环
+      }
       if (typeof turn === "number" && turn > s.turns) s.turns = turn;
       if (REANCHOR_ON_REFUSAL && Array.isArray(messages)) {
         let lastAssistant = "";

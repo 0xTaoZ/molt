@@ -1,6 +1,7 @@
 # 测试产物（本地回归基线与 A/B 结果不进仓库）
 tools/ab-results/
 tools/baselines/
+tools/ab-eval-results/
 
 # 依赖与构建残留
 node_modules/

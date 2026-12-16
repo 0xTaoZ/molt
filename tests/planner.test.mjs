@@ -54,6 +54,13 @@ test("osint mode and mobile mode resolve", () => {
   assert.equal(routeTask(wf, indexDoc, { task: "android apk 逆向，frida hook" }).workflow.id, "mobile");
 });
 
+test("academic task routes to academic-build with academic skill", () => {
+  const r = routeTask(wf, indexDoc, { task: "帮我写一篇关于 Transformer 的论文，包含实验设计、公式推导和参考文献" });
+  assert.equal(r.mode.id, "academic");
+  assert.equal(r.workflow.id, "academic-build");
+  assert.ok(r.initialSkills.some((s) => s.id === "molt-academic-delivery"));
+});
+
 test("searchSkills finds sqli and skill get returns content with chunking", () => {
   const hits = searchSkills(indexDoc, "sql injection", 5);
   assert.ok(hits.some((h) => h.id === "cbh-hunt-sqli"));
