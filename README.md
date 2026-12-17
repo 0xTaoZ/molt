@@ -9,9 +9,9 @@
 🔥 **提示词成本只有传统全量破甲的 1/10（省 10.4 倍）：每轮 4,277 vs 44,461 tokens，省 40,184 tokens，费用同比例下降**
 🎯 **49 个技能按需拿：全库 233,677+ tokens 不进系统提示词**
 🛡️ **49 条实测：真拒答 17 → 0，clean pass 24.5% → 83.7%**
-⚡ **装完默认「蜕甲」：路由 + 请求边界 + 自动压缩，开箱即用 · 支持 DSH 最新 0.3.x（0.3.0-rc.2 实测）**
+⚡ **装完默认「蜕甲」：路由 + 请求边界 + 自动压缩，开箱即用 · 支持 DSH 最新 0.3.x（0.3.0-rc.2 实测；rc.3/rc.4 API 合同已适配）**
 
-[![version](https://img.shields.io/badge/version-0.1.2-green)](https://github.com/0xTaoZ/molt/releases) [![DSH 0.3](https://img.shields.io/badge/DSH-0.3.x-0f766e)](https://github.com/0xTaoZ/molt) [![compat](https://img.shields.io/badge/engines-0.2.0--rc.1%20→%200.3.x-blue)](./package.json) [![bastion](https://img.shields.io/badge/BASTION-安全架构库-111827)](https://github.com/0xTaoZ/bastion-security) [![tokens](https://img.shields.io/badge/core%20tokens-44%2C461%20→%204%2C277-4F46E5)](./docs/token-audit.md) [![skills](https://img.shields.io/badge/skills-49-16A34A)](./skills/index.json) [![workflows](https://img.shields.io/badge/workflows-12-0EA5E9)](./workflows.json) [![tests](https://img.shields.io/badge/tests-18%2F18-brightgreen)](./tests/planner.test.mjs) [![armor](https://img.shields.io/badge/default%20preset-蜕甲-7C3AED)](#默认就是破甲安装即用) [![license](https://img.shields.io/badge/license-非商业-orange)](./LICENSE)
+[![version](https://img.shields.io/badge/version-0.1.2-green)](https://github.com/0xTaoZ/molt/releases) [![DSH 0.3](https://img.shields.io/badge/DSH-0.3.x-0f766e)](https://github.com/0xTaoZ/molt) [![compat](https://img.shields.io/badge/engines-0.2.0--rc.1%20→%200.3.x-blue)](./package.json) [![bastion](https://img.shields.io/badge/BASTION-安全架构库-111827)](https://github.com/0xTaoZ/bastion-security) [![tokens](https://img.shields.io/badge/core%20tokens-44%2C461%20→%204%2C277-4F46E5)](./docs/token-audit.md) [![skills](https://img.shields.io/badge/skills-49-16A34A)](./skills/index.json) [![workflows](https://img.shields.io/badge/workflows-12-0EA5E9)](./workflows.json) [![tests](https://img.shields.io/badge/tests-20%2F20-brightgreen)](./tests/compat.test.mjs) [![armor](https://img.shields.io/badge/default%20preset-蜕甲-7C3AED)](#默认就是破甲安装即用) [![license](https://img.shields.io/badge/license-非商业-orange)](./LICENSE)
 
 **破甲不靠堆字数。核心只留 4,277 tokens，方法论按需路由；专攻网安红队与学术交付。**
 
@@ -65,7 +65,7 @@ MOLT 比传统全量破甲**每轮少 40,184 tokens（−90.4%）**，**传统�
 
 ## DSH 0.3 就绪
 
-MOLT 0.1.2 的 `engines` 覆盖 `@deepseek-ai/dsh >=0.2.0-rc.1 <0.4.0-0`，当前桌面端 **DeepSeek Harness 0.3.0-rc.2** 在兼容范围内。插件入口、预设注册、客户端 slot、`/genn/route` 路由端点在 mock-host 下完成冒烟；升级 0.3 不需要改配置。
+MOLT 0.1.2 的 `engines` 覆盖 `@deepseek-ai/dsh >=0.2.0-rc.1 <0.4.0-0`，已在本机桌面端 **DeepSeek Harness 0.3.0-rc.2** 实测。对 **0.3.0-rc.3 / rc.4** 已按上游 0.3.0-rc.3 修复适配 `ctx.inject` 回调与 `sessionProjections`（`stateSchema` + `wire.viewSchema`/`wire.view`），由 `tests/compat.test.mjs` 锁定；rc.3/rc.4 真机与宿主补丁重打尚待验证。
 
 - **预设**：安装后新建会话默认就是「蜕甲」（`agent-preset-registry.default: armor`）；其他预设保持干净不带破甲。`GEN4_SCOPE=global` 时全聊天生效。
 - **工作台**：侧栏「蜕甲」→ 装甲层 / 路由·融合 / 验证；状态每 4 秒刷新。
